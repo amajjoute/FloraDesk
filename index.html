@@ -4,9 +4,186 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Gestion de Pépinière & Météo Agricole">
-    <title>Flora Desk</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/output.css">
+    <script type="module" src="js/main.js" defer></script>
+    <title>FloraDesk</title>
 </head>
 <body>
-    
+    <header class="sticky top-0 z-50">
+        <nav aria-label="Navigation principale" class="bg-surface shadow-navbar">
+            <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+                <a href="#dashboard" class="flex items-center gap-3 text-lg font-bold text-primary">
+                    <img class="h-10 w-10 rounded-full object-cover" src="assets/img/plant_icon.jpg" alt="">
+                    <h1>FloraDesk</h1>
+                </a>
+
+                <ul class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium text-muted">
+                    <li><a class="transition-colors hover:text-primary focus-visible:text-primary" href="#dashboard">Tableau de bord</a></li>
+                    <li><a class="transition-colors hover:text-primary focus-visible:text-primary" href="#weather">M&eacute;t&eacute;o &amp; climat</a></li>
+                    <li><a class="transition-colors hover:text-primary focus-visible:text-primary" href="#inventory">Inventaire</a></li>
+                    <li><a class="transition-colors hover:text-primary focus-visible:text-primary" href="#irrigation">Irrigation</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="mx-auto grid max-w-7xl gap-8 px-4 py-8 sm:px-6 lg:py-12">
+        <section id="dashboard" aria-labelledby="dashboard-title" class="scroll-mt-28">
+            <p class="text-sm font-semibold uppercase tracking-wide text-neutral">Votre espace de travail</p>
+            <h2 id="dashboard-title" class="mt-2 text-3xl font-bold">Tableau de bord</h2>
+            <p class="mt-2 text-muted">Un aperçu rapide de l&rsquo;inventaire de votre p&eacute;pini&egrave;re.</p>
+
+            <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <article class="rounded-xl bg-surface p-5 shadow-card">
+                    <h3 class="text-sm font-medium text-muted">R&eacute;f&eacute;rences en stock</h3>
+                    <p id="kpi-references" class="mt-2 text-3xl font-bold text-primary"></p>
+                </article>
+                <article class="rounded-xl bg-surface p-5 shadow-card">
+                    <h3 class="text-sm font-medium text-muted">Unit&eacute;s en stock</h3>
+                    <p id="kpi-quantity" class="mt-2 text-3xl font-bold text-primary"></p>
+                </article>
+                <article class="rounded-xl bg-surface p-5 shadow-card sm:col-span-2 lg:col-span-1">
+                    <h3 class="text-sm font-medium text-muted">Valeur de l&rsquo;inventaire</h3>
+                    <p id="kpi-value" class="mt-2 text-3xl font-bold text-primary"> DH</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="weather" aria-labelledby="weather-title" class="scroll-mt-28 rounded-2xl bg-surface p-6 shadow-card sm:p-8">
+            <div class="flex items-center justify-between gap-4">
+                <div>
+                    <h2 id="weather-title" class="text-2xl font-bold">M&eacute;t&eacute;o de la p&eacute;pini&egrave;re</h2>
+                    <p class="mt-2 text-muted">Choisissez une ville pour consulter les conditions actuelles.</p>
+                </div>
+                <img src="assets/img/meteo_icon.png" alt="" class="h-16 w-16 shrink-0 object-contain sm:h-20 sm:w-20">
+            </div>
+            <form class="mt-5 flex flex-col gap-3 sm:flex-row sm:items-end" aria-label="Choisir une ville">
+                <div class="flex-1">
+                    <label for="weather-city" class="mb-1 block text-sm font-medium">Ville</label>
+                    <select id="weather-city" name="city" class="w-full rounded-lg border border-border bg-surface px-3 py-2">
+                        <option value="" selected disabled>Choisissez une ville</option>
+                        <option value="Rabat">Rabat</option>
+                        <option value="Youssoufia">Youssoufia</option>
+                        <option value="Nador">Nador</option>
+                        <option value="Safi">Safi</option>
+                        <option value="Casablanca">Casablanca</option>
+                        <option value="Agadir">Agadir</option>
+                        <option value="Marrakech">Marrakech</option>
+                        <option value="Mekn&egrave;s">Mekn&egrave;s</option>
+                        <option value="Tanger">Tanger</option>
+                    </select>
+                </div>
+                <button type="submit" class="cursor-pointer rounded-lg bg-primary px-4 py-2 font-semibold text-white transition-colors hover:bg-neutral">Voir la m&eacute;t&eacute;o</button>
+            </form>
+            <p id="weather-status" class="mt-4 text-sm text-muted" aria-live="polite">La m&eacute;t&eacute;o s&rsquo;affichera ici.</p>
+            <div class="mt-4 grid gap-3 sm:grid-cols-3" aria-label="Donn&eacute;es m&eacute;t&eacute;o">
+                <p class="rounded-lg bg-page p-4">Temp&eacute;rature : <span id="weather-temperature"></span></p>
+                <p class="rounded-lg bg-page p-4">Vent : <span id="weather-wind"></span></p>
+                <p class="rounded-lg bg-page p-4">Pr&eacute;cipitations : <span id="weather-rain"></span></p>
+            </div>
+        </section>
+
+        <section id="inventory" aria-labelledby="inventory-title" class="scroll-mt-28">
+            <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                    <h2 id="inventory-title" class="text-2xl font-bold">Inventaire des plantes</h2>
+                    <p class="mt-2 text-muted">Recherchez, filtrez et consultez les plantes de la p&eacute;pini&egrave;re.</p>
+                </div>
+            </div>
+            <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                <div>
+                    <label for="plant-search" class="mb-1 block text-sm font-medium">Rechercher une plante</label>
+                    <input id="plant-search" type="search" placeholder="Nom commun ou scientifique" class="w-full rounded-lg border border-border bg-surface px-3 py-2">
+                </div>
+                <div>
+                    <label for="category-filter" class="mb-1 block text-sm font-medium">Cat&eacute;gorie</label>
+                    <select id="category-filter" class="w-full rounded-lg border border-border bg-surface px-3 py-2">
+                        <option value="">Toutes les cat&eacute;gories</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="inventory-sort" class="mb-1 block text-sm font-medium">Trier par</label>
+                    <select id="inventory-sort" class="w-full rounded-lg border border-border bg-surface px-3 py-2">
+                        <option value="name-asc">Nom (A-Z)</option>
+                        <option value="name-desc">Nom (Z-A)</option>
+                        <option value="price-asc">Prix croissant</option>
+                        <option value="price-desc">Prix d&eacute;croissant</option>
+                        <option value="quantity-asc">Stock croissant</option>
+                    </select>
+                </div>
+            </div>
+            <button id="add-product-button" type="button" class="mt-6 inline-flex w-fit cursor-pointer items-center rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-neutral focus-visible:outline-offset-4">
+                Ajouter un produit +
+            </button>
+
+            <div id="product-form-panel" class="hidden mt-4 rounded-xl bg-surface shadow-card">
+                <h3 id="plant-form-title" class="px-5 pt-5 text-xl font-bold">Ajouter votre produit</h3>
+                <form id="plant-form" data-mode="create" novalidate class="grid gap-4 p-5 sm:grid-cols-2">
+                    <input id="plant-id" name="id" type="hidden">
+                    <div>
+                        <label for="plant-name" class="mb-1 block text-sm font-medium">Nom de la plante</label>
+                        <input id="plant-name" name="name" type="text" aria-describedby="plant-name-help plant-name-error" class="w-full rounded-lg border border-border bg-surface px-3 py-2">
+                        <small id="plant-name-help" class="mt-1 block text-muted">2 &agrave; 50 caract&egrave;res : lettres, espaces, apostrophes ou traits d&rsquo;union.</small>
+                        <p id="plant-name-error" hidden aria-live="polite" class="mt-1 text-sm text-red-600"></p>
+                    </div>
+                    <div>
+                        <label for="plant-category" class="mb-1 block text-sm font-medium">Cat&eacute;gorie</label>
+                        <select id="plant-category" aria-describedby="plant-category-error" name="category" class="w-full rounded-lg border border-border bg-surface px-3 py-2">
+                            <option value="" selected disabled>Choisissez une cat&eacute;gorie</option>
+                            <option value="Plante d'int&eacute;rieur">Plante d&rsquo;int&eacute;rieur</option>
+                            <option value="Aromatique">Aromatique</option>
+                            <option value="Arbre fruitier">Arbre fruitier</option>
+                            <option value="Succulente">Succulente</option>
+                        </select>
+                        <p id="plant-category-error" hidden aria-live="polite" class="mt-1 text-sm text-red-600"></p>
+                    </div>
+                    <div>
+                        <label for="plant-exposure" class="mb-1 block text-sm font-medium">Exposition</label>
+                        <select id="plant-exposure" aria-describedby="plant-exposure-error" name="exposition" class="w-full rounded-lg border border-border bg-surface px-3 py-2">
+                            <option value="" selected disabled>Choisissez une exposition</option>
+                            <option value="Plein soleil">Plein soleil</option>
+                            <option value="Mi-ombre">Mi-ombre</option>
+                            <option value="Ombre">Ombre</option>
+                        </select>
+                        <p id="plant-exposure-error" hidden aria-live="polite" class="mt-1 text-sm text-red-600"></p>
+                    </div>
+                    <div>
+                        <label for="plant-quantity" class="mb-1 block text-sm font-medium">Quantit&eacute; en stock</label>
+                        <input id="plant-quantity" aria-describedby="plant-quantity-error" name="quantity" type="number" inputmode="numeric" class="w-full rounded-lg border border-border bg-surface px-3 py-2">
+                        <p id="plant-quantity-error" hidden aria-live="polite" class="mt-1 text-sm text-red-600"></p>
+                    </div>
+                    <div>
+                        <label for="plant-price" class="mb-1 block text-sm font-medium">Prix unitaire (DH)</label>
+                        <input id="plant-price" aria-describedby="plant-price-error" name="price" type="number" inputmode="decimal" class="w-full rounded-lg border border-border bg-surface px-3 py-2">
+                        <p id="plant-price-error" hidden aria-live="polite" class="mt-1 text-sm text-red-600"></p>
+                    </div>
+                    <div>
+                        <label for="plant-image" class="mb-1 block text-sm font-medium">URL de l&rsquo;image (optionnelle)</label>
+                        <input id="plant-image" aria-describedby="plant-image-error" name="image" type="url" placeholder="https://..." class="w-full rounded-lg border border-border bg-surface px-3 py-2">
+                        <p id="plant-image-error" hidden aria-live="polite" class="mt-1 text-sm text-red-600"></p>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <p id="plant-form-status" class="mb-3 text-sm text-muted" aria-live="polite">Les champs requis doivent &ecirc;tre remplis.</p>
+                        <div class="flex flex-wrap gap-3">
+                            <button id="plant-form-submit" type="submit" class="rounded-lg bg-primary px-5 py-3 font-semibold text-white transition-colors hover:bg-neutral">Enregistrer</button>
+                            <button id="cancel-plant-form" type="button" class="rounded-lg border border-border px-5 py-3 font-semibold text-muted transition-colors hover:bg-page">Annuler</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div id="plant-list" class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" aria-live="polite">
+                <p id="inventory-empty" class="rounded-xl bg-surface p-6 text-muted">Les plantes appara&icirc;tront ici apr&egrave;s le chargement de l&rsquo;inventaire.</p>
+            </div>
+        </section>
+
+        <section id="irrigation" aria-labelledby="irrigation-title" class="scroll-mt-28 rounded-2xl bg-primary p-6 text-white shadow-card sm:p-8">
+            <h2 id="irrigation-title" class="text-2xl font-bold text-white">Conseil d&rsquo;arrosage</h2>
+            <p class="mt-2 text-white/80">Le conseil sera adapt&eacute; aux conditions m&eacute;t&eacute;o de la ville s&eacute;lectionn&eacute;e.</p>
+            <p id="irrigation-advice" class="mt-4 rounded-lg bg-white/10 p-4" aria-live="polite">S&eacute;lectionnez une ville pour obtenir un conseil.</p>
+        </section>
+    </main>
 </body>
 </html>
