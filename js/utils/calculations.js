@@ -18,4 +18,9 @@ function valeurInventaire(arr) {
     );
 }
 
-export { references, totalUnites, valeurInventaire };
+function stockCritique(arr) {
+    const quantityLen = arr.filter( plant => plant.quantity <= 5);
+    return quantityLen.length;
+}
+
+export { references, totalUnites, valeurInventaire, stockCritique };
