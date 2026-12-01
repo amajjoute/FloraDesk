@@ -36,18 +36,22 @@
             <h2 id="dashboard-title" class="mt-2 text-3xl font-bold">Tableau de bord</h2>
             <p class="mt-2 text-muted">Un aperçu rapide de l&rsquo;inventaire de votre p&eacute;pini&egrave;re.</p>
 
-            <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <article class="rounded-xl bg-surface p-5 shadow-card">
                     <h3 class="text-sm font-medium text-muted">R&eacute;f&eacute;rences en stock</h3>
-                    <p id="kpi-references" class="mt-2 text-3xl font-bold text-primary"></p>
+                    <p id="kpi-references" class="mt-2 text-3xl font-bold text-primary">0</p>
                 </article>
                 <article class="rounded-xl bg-surface p-5 shadow-card">
                     <h3 class="text-sm font-medium text-muted">Unit&eacute;s en stock</h3>
-                    <p id="kpi-quantity" class="mt-2 text-3xl font-bold text-primary"></p>
+                    <p id="kpi-quantity" class="mt-2 text-3xl font-bold text-primary">0</p>
                 </article>
-                <article class="rounded-xl bg-surface p-5 shadow-card sm:col-span-2 lg:col-span-1">
+                <article class="rounded-xl bg-surface p-5 shadow-card">
                     <h3 class="text-sm font-medium text-muted">Valeur de l&rsquo;inventaire</h3>
-                    <p id="kpi-value" class="mt-2 text-3xl font-bold text-primary"> DH</p>
+                    <p id="kpi-value" class="mt-2 text-3xl font-bold text-primary">0 DH</p>
+                </article>
+                <article class="rounded-xl border-l-4 border-amber-500 bg-surface p-5 shadow-card">
+                    <h3 class="text-sm font-medium text-muted">Plantes en stock critique</h3>
+                    <p id="kpi-critical-stock" class="mt-2 text-3xl font-bold text-amber-800">0</p>
                 </article>
             </div>
         </section>
@@ -78,7 +82,7 @@
                 </div>
                 <button type="submit" class="cursor-pointer rounded-lg bg-primary px-4 py-2 font-semibold text-white transition-colors hover:bg-neutral">Voir la m&eacute;t&eacute;o</button>
             </form>
-            
+
             <div class="mt-4 grid gap-3 sm:grid-cols-3" aria-label="Donn&eacute;es m&eacute;t&eacute;o">
                 <p class="rounded-lg bg-page p-4">Temp&eacute;rature : <span id="weather-temperature"></span></p>
                 <p class="rounded-lg bg-page p-4">Vent : <span id="weather-wind"></span></p>
