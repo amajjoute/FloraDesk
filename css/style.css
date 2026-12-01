@@ -1,1 +1,80 @@
 @import "tailwindcss";
+
+@theme {
+  --color-primary: #1b4332;
+  --color-secondary: #d97706;
+  --color-tertiary: #52b788;
+  --color-neutral: #2d6a4f;
+
+  --color-page: #f7f8f5;
+  --color-surface: #ffffff;
+  --color-ink: #202a24;
+  --color-muted: #66736b;
+  --color-border: #e2e8e3;
+
+  --shadow-card: 0 2px 6px rgb(41 43 39 / 5%);
+  --shadow-form: 0 2px 12px rgb(41 43 39 / 4%);
+  --shadow-navbar: 0 2px 8px rgb(0 0 0 / 8%);
+  --shadow-button: 0 2px 4px rgb(31 77 61 / 12%);
+
+  --font-heading: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    min-width: 320px;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: var(--color-primary);
+    font-family: var(--font-heading);
+    font-weight: 700;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-tertiary);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
