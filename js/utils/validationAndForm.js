@@ -213,6 +213,23 @@ function manipulateAddButton() {
 }
 
 plantList.addEventListener("click", function (e) {
+    const deleteButton = e.target.closest('[data-action="delete"]');
+
+    if (deleteButton) {
+        const updateData = getPlants();
+        const plantToDelete = prepareDeleteCard(data, deleteButton.dataset.plantId);
+
+        if (plantToDelete === -1) return;
+
+        if (window.confirm("Are you sure you want to delete this card!")) {
+            updateData.splice(plantToDelete, 1);
+            setPlants(updateData);
+            cardsRendering(updateData);
+            initDashboard(updateData);
+        }
+        return;
+    }
+
     const editButton = e.target.closest('[data-action="edit"]');
     if (!editButton) return;
 
@@ -231,17 +248,6 @@ plantList.addEventListener("click", function (e) {
     plantFormSubmit.textContent = "Enregistrer les modifications";
     productFormPanel.classList.remove("hidden");
     plantName.focus();
-
-    const deleteButton = e.target.closest('[data-action="delete"]');
-    const plantToDelete = prepareDeleteCard(getPlants(), e.dataset.plantId);
-    if (!deleteButton) return;
-    
-    if(!plantToDelete) return;
-
-    const data = getPlants();
-    if (window.confirm("Are you sure you want to delete this card!")) {
-        data.splice(plantToDelete, 1);
-    }
 });
 
 export { initPlantFormValidation, manipulateAddButton };
