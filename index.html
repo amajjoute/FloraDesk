@@ -140,6 +140,12 @@
                         <p id="plant-name-error" hidden aria-live="polite" class="mt-1 text-sm text-red-600"></p>
                     </div>
                     <div>
+                        <label for="plant-scientific-name" class="mb-1 block text-sm font-medium">Nom scientifique</label>
+                        <input id="plant-scientific-name" name="scientificName" type="text" aria-describedby="plant-scientific-name-help plant-scientific-name-error" class="w-full rounded-lg border border-border bg-surface px-3 py-2">
+                        <small id="plant-scientific-name-help" class="mt-1 block text-muted">Ex. Mentha spicata</small>
+                        <p id="plant-scientific-name-error" hidden aria-live="polite" class="mt-1 text-sm text-red-600"></p>
+                    </div>
+                    <div>
                         <label for="plant-category" class="mb-1 block text-sm font-medium">Cat&eacute;gorie</label>
                         <select id="plant-category" aria-describedby="plant-category-error" name="category" class="w-full rounded-lg border border-border bg-surface px-3 py-2">
                             <option value="" selected disabled>Choisissez une cat&eacute;gorie</option>
