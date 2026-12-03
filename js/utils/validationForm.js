@@ -13,6 +13,8 @@ const plantImage = document.querySelector("#plant-image");
 const plantForm = document.querySelector("#plant-form");
 const plantFormStatus = document.querySelector("#plant-form-status");
 const productFormPanel = document.querySelector("#product-form-panel");
+const plantFormTitle = document.querySelector("#plant-form-title");
+const plantFormSubmit = document.querySelector("#plant-form-submit");
 const plantList = document.querySelector("#plant-list");
 
 const plantNameError = document.querySelector("#plant-name-error");
@@ -156,34 +158,78 @@ function initPlantFormValidation() {
 
         const plantData = validatePlantForm();
 
-        if (plantData !== null) {
-            if (plantData.id === "") {
-                plantData.id = crypto.randomUUID();
-            }
-            const updatedPlants = [...getPlants(), plantData];
-
-            setPlants(updatedPlants);
-            cardsRendering(updatedPlants);
-            initDashboard(updatedPlants);
-            plantForm.reset();
-
-            plantFormStatus.textContent = "Les champs sont valides.";
-        } else {
+        if (plantData === null) {
             plantFormStatus.textContent = "Vérifiez les champs en rouge.";
+            return;
         }
+
+        const currentPlants = getPlants();
+        let updatedPlants;
+        let successMessage;
+
+        if (plantData.id === "") {
+            plantData.id = crypto.randomUUID();
+            updatedPlants = [...currentPlants, plantData];
+            successMessage = "Produit ajouté.";
+        } else {
+            updatedPlants = currentPlants.map(function (plant) {
+                if (plant.id === plantData.id) {
+                    return { ...plant, ...plantData };
+                }
+                return plant;
+            });
+            successMessage = "Produit modifié.";
+        }
+
+        setPlants(updatedPlants);
+        cardsRendering(updatedPlants);
+        initDashboard(updatedPlants);
+        plantForm.reset();
+        plantFormTitle.textContent = "Ajouter votre produit";
+        plantFormSubmit.textContent = "Enregistrer";
+        productFormPanel.classList.add("hidden");
+        plantFormStatus.textContent = successMessage;
     });
 }
 
 function manipulateAddButton() {
     addProductButton.addEventListener("click", () => {
+        plantForm.reset();
+        plantId.value = "";
+        plantFormTitle.textContent = "Ajouter votre produit";
+        plantFormSubmit.textContent = "Enregistrer";
         productFormPanel.classList.remove("hidden");
+        plantName.focus();
     });
 
-    cancelPlantForm.addEventListener("click", (e) => {
-        e.preventDefault();
-
+    cancelPlantForm.addEventListener("click", () => {
+        plantForm.reset();
+        plantId.value = "";
+        plantFormTitle.textContent = "Ajouter votre produit";
+        plantFormSubmit.textContent = "Enregistrer";
         productFormPanel.classList.add("hidden");
     });
 }
+
+plantList.addEventListener("click", function (e) {
+    const editButton = e.target.closest('[data-action="edit"]');
+    if (!editButton) return;
+
+    const plantToEdit = prepareEditForm(getPlants(), editButton.dataset.plantId);
+    if (!plantToEdit) return;
+
+    plantId.value = plantToEdit.id;
+    plantName.value = plantToEdit.name;
+    plantCategory.value = plantToEdit.category;
+    plantExposure.value = plantToEdit.exposition;
+    plantQuantity.value = plantToEdit.quantity;
+    plantPrice.value = plantToEdit.price;
+    plantImage.value = plantToEdit.image || "";
+
+    plantFormTitle.textContent = "Modifier votre produit";
+    plantFormSubmit.textContent = "Enregistrer les modifications";
+    productFormPanel.classList.remove("hidden");
+    plantName.focus();
+});
 
 export { initPlantFormValidation, manipulateAddButton };
