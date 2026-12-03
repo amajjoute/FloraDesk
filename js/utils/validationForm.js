@@ -1,6 +1,7 @@
 import { getPlants, setPlants } from "../storage/state.js";
 import { cardsRendering } from "../ui/cardsRender.js";
 import { initDashboard } from "../ui/dashboardRender.js";
+import { prepareEditForm } from "./modifyCardsfunc.js";
 
 const plantId = document.querySelector("#plant-id");
 const plantName = document.querySelector("#plant-name");
@@ -12,6 +13,7 @@ const plantImage = document.querySelector("#plant-image");
 const plantForm = document.querySelector("#plant-form");
 const plantFormStatus = document.querySelector("#plant-form-status");
 const productFormPanel = document.querySelector("#product-form-panel");
+const plantList = document.querySelector("#plant-list");
 
 const plantNameError = document.querySelector("#plant-name-error");
 const plantCategoryError = document.querySelector("#plant-category-error");
