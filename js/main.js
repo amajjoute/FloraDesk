@@ -3,6 +3,7 @@ import { getPlants } from "./storage/state.js";
 import { initDashboard } from "./ui/dashboardRender.js";
 import { cardsRendering } from "./ui/cardsRender.js";
 import { initPlantFormValidation, manipulateAddButton } from "./utils/validationAndForm.js";
+import { search } from "./utils/search.js";
 
 async function initializeApp() {
     try {
@@ -25,3 +26,4 @@ async function initializeApp() {
 initializeApp();
 initPlantFormValidation();
 manipulateAddButton();
+search();
