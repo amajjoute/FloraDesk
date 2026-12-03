@@ -6,6 +6,7 @@ import { prepareDeleteCard } from "./deletecardsfunc.js";
 
 const plantId = document.querySelector("#plant-id");
 const plantName = document.querySelector("#plant-name");
+const plantScientificName = document.querySelector("#plant-scientific-name");
 const plantCategory = document.querySelector("#plant-category");
 const plantExposure = document.querySelector("#plant-exposure");
 const plantQuantity = document.querySelector("#plant-quantity");
@@ -19,6 +20,7 @@ const plantFormSubmit = document.querySelector("#plant-form-submit");
 const plantList = document.querySelector("#plant-list");
 
 const plantNameError = document.querySelector("#plant-name-error");
+const plantScientificNameError = document.querySelector("#plant-scientific-name-error");
 const plantCategoryError = document.querySelector("#plant-category-error");
 const plantExposureError = document.querySelector("#plant-exposure-error");
 const plantQuantityError = document.querySelector("#plant-quantity-error");
@@ -29,6 +31,7 @@ const addProductButton = document.querySelector("#add-product-button");
 const cancelPlantForm = document.querySelector("#cancel-plant-form");
 
 const plantNameRegex = /^[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ .'-]{1,49}$/;
+const plantScientificNameRegex = /^[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ .'-]{1,49}$/;
 const quantityRegex = /^\d+$/;
 const priceRegex = /^\d+(\.\d{1,2})?$/;
 const imageUrlRegex = /^https?:\/\/[^\s]+\.[^\s]+$/i;
@@ -44,6 +47,20 @@ function validatePlantName() {
     plantNameError.textContent = "";
     plantNameError.hidden = true;
     plantName.removeAttribute("aria-invalid");
+    return true;
+}
+
+function validatePlantScientificName() {
+    if (!plantScientificNameRegex.test(plantScientificName.value.trim())) {
+        plantScientificNameError.textContent = "Saisissez un nom scientifique de 2 à 50 caractères : lettres, espaces, apostrophes ou traits d'union.";
+        plantScientificNameError.hidden = false;
+        plantScientificName.setAttribute("aria-invalid", "true");
+        return false;
+    }
+
+    plantScientificNameError.textContent = "";
+    plantScientificNameError.hidden = true;
+    plantScientificName.removeAttribute("aria-invalid");
     return true;
 }
 
@@ -125,13 +142,14 @@ function validatePlantImage() {
 
 function validatePlantForm() {
     const nameIsValid = validatePlantName();
+    const scientificNameIsValid = validatePlantScientificName();
     const categoryIsValid = validatePlantCategory();
     const exposureIsValid = validatePlantExposure();
     const quantityIsValid = validatePlantQuantity();
     const priceIsValid = validatePlantPrice();
     const imageIsValid = validatePlantImage();
 
-    if (!nameIsValid || !categoryIsValid || !exposureIsValid
+    if (!nameIsValid || !scientificNameIsValid || !categoryIsValid || !exposureIsValid
         || !quantityIsValid || !priceIsValid || !imageIsValid) {
         return null;
     }
@@ -139,6 +157,7 @@ function validatePlantForm() {
     return {
         id: plantId.value.trim(),
         name: plantName.value.trim(),
+        scientificName: plantScientificName.value.trim(),
         category: plantCategory.value,
         exposition: plantExposure.value,
         quantity: Number(plantQuantity.value),
@@ -148,6 +167,7 @@ function validatePlantForm() {
 }
 function initPlantFormValidation() {
     plantName.addEventListener("input", validatePlantName);
+    plantScientificName.addEventListener("input", validatePlantScientificName);
     plantCategory.addEventListener("change", validatePlantCategory);
     plantExposure.addEventListener("change", validatePlantExposure);
     plantQuantity.addEventListener("input", validatePlantQuantity);
@@ -238,6 +258,7 @@ plantList.addEventListener("click", function (e) {
 
     plantId.value = plantToEdit.id;
     plantName.value = plantToEdit.name;
+    plantScientificName.value = plantToEdit.scientificName || "";
     plantCategory.value = plantToEdit.category;
     plantExposure.value = plantToEdit.exposition;
     plantQuantity.value = plantToEdit.quantity;
