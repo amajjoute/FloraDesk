@@ -2,6 +2,7 @@ import { getPlants, setPlants } from "../storage/state.js";
 import { cardsRendering } from "../ui/cardsRender.js";
 import { initDashboard } from "../ui/dashboardRender.js";
 import { prepareEditForm } from "./modifyCardsfunc.js";
+import { prepareDeleteCard } from "./deletecardsfunc.js";
 
 const plantId = document.querySelector("#plant-id");
 const plantName = document.querySelector("#plant-name");
@@ -230,6 +231,17 @@ plantList.addEventListener("click", function (e) {
     plantFormSubmit.textContent = "Enregistrer les modifications";
     productFormPanel.classList.remove("hidden");
     plantName.focus();
+
+    const deleteButton = e.target.closest('[data-action="delete"]');
+    const plantToDelete = prepareDeleteCard(getPlants(), e.dataset.plantId);
+    if (!deleteButton) return;
+    
+    if(!plantToDelete) return;
+
+    const data = getPlants();
+    if (window.confirm("Are you sure you want to delete this card!")) {
+        data.splice(plantToDelete, 1);
+    }
 });
 
 export { initPlantFormValidation, manipulateAddButton };
