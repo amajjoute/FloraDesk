@@ -2,6 +2,7 @@ import { fetchPlants } from "./services/fetchPlants.js";
 import { getPlants } from "./storage/state.js";
 import { initDashboard } from "./ui/dashboardRender.js";
 import { cardsRendering } from "./ui/cardsRender.js";
+import { initPlantFormValidation } from "./utils/validation.js";
 
 async function initializeApp() {
     try {
@@ -22,3 +23,4 @@ async function initializeApp() {
 }
 
 initializeApp();
+initPlantFormValidation();
