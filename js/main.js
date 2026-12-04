@@ -1,7 +1,6 @@
 import { fetchPlants } from "./services/fetchPlants.js";
 import { getPlants } from "./storage/state.js";
 import { initDashboard } from "./ui/dashboardRender.js";
-import { cardsRendering } from "./ui/cardsRender.js";
 import { initPlantFormValidation, manipulateAddButton } from "./utils/validationAndForm.js";
 import { initPlantFilters } from "./utils/search.js";
 
@@ -11,7 +10,7 @@ async function initializeApp() {
         const plants = getPlants();
 
         initDashboard(plants);
-        cardsRendering(plants);
+        initPlantFilters();
     } catch (error) {
         console.error("Impossible de charger l’application :", error);
 
@@ -26,4 +25,3 @@ async function initializeApp() {
 initializeApp();
 initPlantFormValidation();
 manipulateAddButton();
-initPlantFilters();
