@@ -1,5 +1,5 @@
 async function fetchGeocoding(city) {
-    const request = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=1&language=fr`);
+    const request = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=fr`);
 
     if (!request.ok) {
         throw new Error(`HTTP Error: ${request.status}`);
@@ -7,10 +7,14 @@ async function fetchGeocoding(city) {
 
     const response = await request.json();
 
-    return [String(response.results[0].latitude), String(response.results[0].longitude)];
+    if (!response.results || response.results.length === 0) {
+        return null;
+    }
+
+    return [response.results[0].latitude, response.results[0].longitude];
 }
 
-async function fetchForcast(latitude, longitude) {
+async function fetchForecast(latitude, longitude) {
     const request = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,precipitation,wind_speed_10m`);
 
     if (!request.ok) {
@@ -22,4 +26,4 @@ async function fetchForcast(latitude, longitude) {
     return [response.current.temperature_2m, response.current.precipitation, response.current.wind_speed_10m];
 }
 
-export { fetchGeocoding, fetchForcast };
+export { fetchGeocoding, fetchForecast };
