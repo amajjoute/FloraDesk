@@ -7,7 +7,7 @@ async function fetchGeocoding(city) {
 
     const response = await request.json();
 
-    return [response.results[0].latitude, response.results[0].longitude];
+    return [String(response.results[0].latitude), String(response.results[0].longitude)];
 }
 
 async function fetchForcast(latitude, longitude) {
