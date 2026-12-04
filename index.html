@@ -68,7 +68,8 @@
             <form class="mt-5 flex flex-col gap-3 sm:flex-row sm:items-end" aria-label="Choisir une ville">
                 <div class="flex-1">
                     <label for="weather-city" class="mb-1 block text-sm font-medium">Rechercher une ville</label>
-                    <input id="weather-city" name="city" type="search" placeholder="Ex. Agadir" class="w-full rounded-lg border border-border bg-surface px-3 py-2">
+                    <input id="weather-city" name="city" type="search" aria-describedby="weather-city-error" placeholder="Ex. Agadir" class="w-full rounded-lg border border-border bg-surface px-3 py-2">
+                    <p id="weather-city-error" hidden aria-live="polite" class="mt-1 text-sm text-red-600"></p>
                 </div>
                 <button type="submit" class="cursor-pointer rounded-lg bg-primary px-4 py-2 font-semibold text-white transition-colors hover:bg-neutral">Voir la m&eacute;t&eacute;o</button>
             </form>
