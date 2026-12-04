@@ -21,4 +21,4 @@ function searchPlants() {
     });
 }
 
-export { search };
+export { searchPlants };
