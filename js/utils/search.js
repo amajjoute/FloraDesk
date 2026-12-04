@@ -3,7 +3,7 @@ import { cardsRendering } from "../ui/cardsRender.js";
 const plantSearch = document.querySelector("#plant-search");
 const inventoryEmpty = document.querySelector("#inventory-empty");
 
-function search() {
+function searchPlants() {
     plantSearch.addEventListener("input", () => {
         const searchText = plantSearch.value.trim().toLowerCase();
         const plants = getPlants();
