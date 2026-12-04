@@ -9,6 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/output.css">
     <script type="module" src="js/main.js" defer></script>
+
     <title>FloraDesk</title>
 </head>
 <body>
@@ -66,19 +67,8 @@
             </div>
             <form class="mt-5 flex flex-col gap-3 sm:flex-row sm:items-end" aria-label="Choisir une ville">
                 <div class="flex-1">
-                    <label for="weather-city" class="mb-1 block text-sm font-medium">Ville</label>
-                    <select id="weather-city" name="city" class="w-full rounded-lg border border-border bg-surface px-3 py-2">
-                        <option value="" selected disabled>Choisissez une ville</option>
-                        <option value="Rabat">Rabat</option>
-                        <option value="Youssoufia">Youssoufia</option>
-                        <option value="Nador">Nador</option>
-                        <option value="Safi">Safi</option>
-                        <option value="Casablanca">Casablanca</option>
-                        <option value="Agadir">Agadir</option>
-                        <option value="Marrakech">Marrakech</option>
-                        <option value="Mekn&egrave;s">Mekn&egrave;s</option>
-                        <option value="Tanger">Tanger</option>
-                    </select>
+                    <label for="weather-city" class="mb-1 block text-sm font-medium">Rechercher une ville</label>
+                    <input id="weather-city" name="city" type="search" placeholder="Ex. Agadir" class="w-full rounded-lg border border-border bg-surface px-3 py-2">
                 </div>
                 <button type="submit" class="cursor-pointer rounded-lg bg-primary px-4 py-2 font-semibold text-white transition-colors hover:bg-neutral">Voir la m&eacute;t&eacute;o</button>
             </form>
@@ -106,6 +96,11 @@
                     <label for="category-filter" class="mb-1 block text-sm font-medium">Cat&eacute;gorie</label>
                     <select id="category-filter" class="w-full rounded-lg border border-border bg-surface px-3 py-2">
                         <option value="">Toutes les cat&eacute;gories</option>
+                        <option value="Plante d'int&eacute;rieur">Plante d&rsquo;int&eacute;rieur</option>
+                        <option value="Aromatique">Aromatique</option>
+                        <option value="Arbre fruitier">Arbre fruitier</option>
+                        <option value="Succulente">Succulente</option>
+                        <option value="Plante ornementale">Plante ornementale</option>
                     </select>
                 </div>
                 <div>
@@ -134,6 +129,12 @@
                         <p id="plant-name-error" hidden aria-live="polite" class="mt-1 text-sm text-red-600"></p>
                     </div>
                     <div>
+                        <label for="plant-scientific-name" class="mb-1 block text-sm font-medium">Nom scientifique</label>
+                        <input id="plant-scientific-name" name="scientificName" type="text" aria-describedby="plant-scientific-name-help plant-scientific-name-error" class="w-full rounded-lg border border-border bg-surface px-3 py-2">
+                        <small id="plant-scientific-name-help" class="mt-1 block text-muted">Ex. Mentha spicata</small>
+                        <p id="plant-scientific-name-error" hidden aria-live="polite" class="mt-1 text-sm text-red-600"></p>
+                    </div>
+                    <div>
                         <label for="plant-category" class="mb-1 block text-sm font-medium">Cat&eacute;gorie</label>
                         <select id="plant-category" aria-describedby="plant-category-error" name="category" class="w-full rounded-lg border border-border bg-surface px-3 py-2">
                             <option value="" selected disabled>Choisissez une cat&eacute;gorie</option>
@@ -141,6 +142,7 @@
                             <option value="Aromatique">Aromatique</option>
                             <option value="Arbre fruitier">Arbre fruitier</option>
                             <option value="Succulente">Succulente</option>
+                            <option value="Plante ornementale">Plante ornementale</option>
                         </select>
                         <p id="plant-category-error" hidden aria-live="polite" class="mt-1 text-sm text-red-600"></p>
                     </div>
@@ -151,6 +153,7 @@
                             <option value="Plein soleil">Plein soleil</option>
                             <option value="Mi-ombre">Mi-ombre</option>
                             <option value="Ombre">Ombre</option>
+                            <option value="Lumière indirecte">Lumière indirecte</option>
                         </select>
                         <p id="plant-exposure-error" hidden aria-live="polite" class="mt-1 text-sm text-red-600"></p>
                     </div>
@@ -172,8 +175,8 @@
                     <div class="sm:col-span-2">
                         <p id="plant-form-status" class="mb-3 text-sm text-muted" aria-live="polite">Les champs requis doivent &ecirc;tre remplis.</p>
                         <div class="flex flex-wrap gap-3">
-                            <button id="plant-form-submit" type="submit" class="rounded-lg bg-primary px-5 py-3 font-semibold text-white transition-colors hover:bg-neutral">Enregistrer</button>
-                            <button id="cancel-plant-form" type="button" class="rounded-lg border border-border px-5 py-3 font-semibold text-muted transition-colors hover:bg-page">Annuler</button>
+                            <button id="plant-form-submit" type="submit" class="cursor-pointer rounded-lg bg-primary px-5 py-3 font-semibold text-white transition-colors hover:bg-neutral">Enregistrer</button>
+                            <button id="cancel-plant-form" type="button" class="cursor-pointer rounded-lg border border-border px-5 py-3 font-semibold text-muted transition-colors hover:bg-page">Annuler</button>
                         </div>
                     </div>
                 </form>
