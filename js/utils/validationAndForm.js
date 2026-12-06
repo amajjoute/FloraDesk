@@ -237,7 +237,7 @@ plantList.addEventListener("click", function (e) {
 
     if (deleteButton) {
         const updateData = getPlants();
-        const plantToDelete = prepareDeleteCard(data, deleteButton.dataset.plantId);
+        const plantToDelete = prepareDeleteCard(updateData, deleteButton.dataset.plantId);
 
         if (plantToDelete === -1) return;
 
