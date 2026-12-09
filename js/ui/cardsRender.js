@@ -29,7 +29,7 @@ function createPlantCard(plant) {
         "text-xs font-semibold uppercase tracking-wide text-neutral",
         plant.category || "Catégorie non précisée",
     );
-    const name = createElement("h3", "mt-1 text-xl font-bold", plant.name || "Plante sans nom");
+    const name = createElement("h3", "name mt-1 text-xl font-bold", plant.name || "Plante sans nom");
     const scientificName = createElement("p", "mt-1 text-sm italic text-muted", plant.scientificName || "");
     details.append(category, name, scientificName);
 
@@ -58,12 +58,12 @@ function createPlantCard(plant) {
     const stock = createElement("p", "text-sm text-muted", "Stock ");
     const quantity = createElement(
         "span",
-        Number(plant.quantity) <= 5 ? "font-semibold text-amber-800" : "font-semibold text-ink",
+        Number(plant.quantity) <= 5 ? "stock font-semibold text-amber-800" : "stock font-semibold text-ink",
         String(plant.quantity ?? 0),
     );
     stock.append(quantity);
 
-    const price = createElement("p", "text-lg font-bold text-primary");
+    const price = createElement("p", "price text-lg font-bold text-primary");
     const formattedPrice = new Intl.NumberFormat("fr-MA", {
         maximumFractionDigits: 2,
     }).format(Number(plant.price) || 0);
